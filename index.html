@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindEase - Your AI Mental Health Companion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>MindEase</h1>
+            </div>
+            <nav class="main-nav">
+                <a href="#home" class="active">Home</a>
+                <a href="#mood-tracker">Mood Tracker</a>
+                <a href="#resources">Resources</a>
+                <a href="#about">About</a>
+                <div class="auth-buttons">
+                    <button id="loginBtn" class="btn btn-outline">Login</button>
+                    <button id="signupBtn" class="btn btn-primary">Sign Up</button>
+                </div>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <section id="chat-section" class="chat-section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>How are you feeling today?</h2>
+                        <div class="mood-indicator">
+                            <span>Current Mood: </span>
+                            <span id="currentMood">Neutral</span>
+                        </div>
+                    </div>
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message bot-message">
+                            <div class="avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your AI Mental Health Companion. How are you feeling today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="input-group">
+                            <input type="text" id="user-input" placeholder="Type your message here...">
+                            <button id="send-btn" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            <button id="voice-btn" class="btn btn-secondary">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                        <div class="mood-buttons">
+                            <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                            <button class="mood-btn" data-mood="sad">😢 Sad</button>
+                            <button class="mood-btn" data-mood="anxious">😰 Anxious</button>
+                            <button class="mood-btn" data-mood="angry">😠 Angry</button>
+                            <button class="mood-btn" data-mood="tired">😴 Tired</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources" class="resources-section">
+                <h2>Mental Health Resources & Tools</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <i class="fas fa-wind"></i>
+                        <h3>Breathing Exercises</h3>
+                        <p>Practice these evidence-based breathing techniques to reduce stress and anxiety in just minutes.</p>
+                        <button class="btn btn-outline" id="breathingExerciseBtn">Start Exercise</button>
+                        <div class="breathing-exercise hidden">
+                            <div class="breathing-circle"></div>
+                            <p class="breathing-text">Breathe In</p>
+                            <p class="breathing-counter">4:4:6</p>
+                        </div>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-book"></i>
+                        <h3>Guided Journal</h3>
+                        <p>Reflect on your thoughts and track your mood with our guided journal prompts.</p>
+                        <div class="journal-prompt hidden">
+                            <p>What are three things you're grateful for today?</p>
+                            <textarea class="journal-textarea" placeholder="Write your thoughts here..."></textarea>
+                            <button class="btn btn-outline save-journal">Save Entry</button>
+                        </div>
+                        <button class="btn btn-outline" id="journalPromptBtn">Start Journaling</button>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>Emergency Support</h3>
+                        <p>Immediate help is available. You're not alone in this journey.</p>
+                        <div class="emergency-contacts">
+                            <a href="tel:7795452556" class="emergency-btn">
+                                <i class="fas fa-phone"></i> Call 7795452556
+                            </a>
+                            <p class="or-divider">or</p>
+                            <a href="#chat-section" class="emergency-btn" id="emergency-chat">
+                                <i class="fas fa-comments"></i> Chat with MindEase
+                            </a>
+                        </div>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-moon"></i>
+                        <h3>Sleep Sounds</h3>
+                        <p>Soothing sounds to help you relax and improve sleep quality.</p>
+                        <div class="sound-options">
+                            <button class="sound-option" data-sound="rain">
+                                <i class="fas fa-cloud-rain"></i> Gentle Rain
+                            </button>
+                            <button class="sound-option" data-sound="ocean">
+                                <i class="fas fa-water"></i> Ocean Waves
+                            </button>
+                            <button class="sound-option" data-sound="forest">
+                                <i class="fas fa-tree"></i> Forest Ambience
+                            </button>
+                            <button class="sound-option" data-sound="thunder">
+                                <i class="fas fa-bolt"></i> Distant Thunder
+                            </button>
+                            <button class="sound-option" data-sound="fireplace">
+                                <i class="fas fa-fire"></i> Crackling Fire
+                            </button>
+                            <button class="sound-option" data-sound="birds">
+                                <i class="fas fa-dove"></i> Morning Birds
+                            </button>
+                            <button class="sound-option" data-sound="piano">
+                                <i class="fas fa-music"></i> Piano Melodies
+                            </button>
+                            <button class="sound-option" data-sound="white-noise">
+                                <i class="fas fa-wind"></i> White Noise
+                            </button>
+                        </div>
+                        <div class="sound-player">
+                            <audio id="soundPlayer" loop></audio>
+                            <div class="sound-controls">
+                                <button id="playPauseBtn" class="btn btn-outline">
+                                    <i class="fas fa-play"></i> Play
+                                </button>
+                                <div class="volume-control">
+                                    <i class="fas fa-volume-down"></i>
+                                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
+                                    <i class="fas fa-volume-up"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Mindfulness Exercises</h3>
+                        <p>Short guided mindfulness practices to bring you into the present moment.</p>
+                        <div class="mindfulness-container">
+                            <div class="mindfulness-options">
+                                <div class="mindfulness-option" data-exercise="body-scan">
+                                    <i class="fas fa-spa"></i>
+                                    <h4>Body Scan</h4>
+                                    <p>5 min • Release tension</p>
+                                </div>
+                                <div class="mindfulness-option" data-exercise="loving-kindness">
+                                    <i class="fas fa-heart"></i>
+                                    <h4>Loving Kindness</h4>
+                                    <p>5 min • Cultivate compassion</p>
+                                </div>
+                                <div class="mindfulness-option" data-exercise="grounding">
+                                    <i class="fas fa-mountain"></i>
+                                    <h4>5-4-3-2-1 Grounding</h4>
+                                    <p>3 min • Reduce anxiety</p>
+                                </div>
+                                <div class="mindfulness-option" data-exercise="breath-awareness">
+                                    <i class="fas fa-wind"></i>
+                                    <h4>Breath Awareness</h4>
+                                    <p>5 min • Improve focus</p>
+                                </div>
+                            </div>
+                            <div class="mindfulness-player hidden">
+                                <div class="exercise-header">
+                                    <h4 id="exercise-title">Exercise Title</h4>
+                                    <p id="exercise-description">Exercise description will appear here</p>
+                                </div>
+                                <div class="exercise-steps">
+                                    <!-- Steps will be dynamically inserted here -->
+                                </div>
+                                <div class="exercise-controls">
+                                    <button id="prev-step" class="btn btn-outline">
+                                        <i class="fas fa-step-backward"></i> Previous
+                                    </button>
+                                    <button id="next-step" class="btn btn-primary">
+                                        Next <i class="fas fa-step-forward"></i>
+                                    </button>
+                                    <button id="finish-exercise" class="btn btn-secondary hidden">
+                                        <i class="fas fa-check"></i> Finish
+                                    </button>
+                                </div>
+                                <div class="exercise-timer">
+                                    <div class="progress-bar">
+                                        <div class="progress"></div>
+                                    </div>
+                                    <span class="time-remaining">5:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Mood Tracker</h3>
+                        <p>Track your mood patterns and identify triggers over time.</p>
+                        <div class="mood-tracker">
+                            <div class="mood-scale">
+                                <span>😊</span>
+                                <input type="range" min="1" max="10" value="5" class="mood-slider" id="moodRange">
+                                <span>😔</span>
+                            </div>
+                            <p class="mood-value">Current Mood: 5/10</p>
+                            <button class="btn btn-outline" id="logMoodBtn">Log Mood</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="about-section">
+                <div class="container">
+                    <h2>About MindEase</h2>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <p>MindEase was created as part of the NxrWave Build-a-thon by three passionate students from S-VYASA School of Advanced Studies: Zain, Aliya, and Owais. Our mission is to make mental health support accessible, approachable, and effective for everyone.</p>
+                            <p>In today's fast-paced world, mental health often takes a backseat, leading to increased stress, anxiety, and burnout. MindEase combines evidence-based techniques with AI technology to provide immediate support and resources for those struggling with their mental wellbeing.</p>
+                            <p>Our platform is built on the principles of Cognitive Behavioral Therapy (CBT), mindfulness, and positive psychology, offering tools and resources that can help you manage stress, track your mood, and develop healthier thought patterns.</p>
+                            <p>Remember, taking care of your mental health is just as important as taking care of your physical health. MindEase is here to support you on your journey to better mental wellbeing, one step at a time.</p>
+                        </div>
+                        <div class="team-members">
+                            <h3>Our Team</h3>
+                            <div class="team-grid">
+                                <div class="team-member">
+                                    <div class="member-avatar">Z</div>
+                                    <h4>Zain</h4>
+                                    <p>Lead Developer</p>
+                                </div>
+                                <div class="team-member">
+                                    <div class="member-avatar">A</div>
+                                    <h4>Aliya</h4>
+                                    <p>UX/UI Designer</p>
+                                </div>
+                                <div class="team-member">
+                                    <div class="member-avatar">O</div>
+                                    <h4>Owais</h4>
+                                    <p>Content Specialist</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Auth Modals -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Login to Your Account</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p>Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="signupModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Create an Account</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MindEase</h3>
+                <p>Your AI Mental Health Companion</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#mood-tracker">Mood Tracker</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: support@mindease.com</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 MindEase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
